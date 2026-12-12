@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Discord – Trainer Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="pokemon-logo">
+                <span class="logo-poke">Poké</span><span class="logo-mon">mon</span>
+            </div>
+            <div class="header-tagline">Discord Edition</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="pokeball-bg pokeball-left"></div>
+        <div class="pokeball-bg pokeball-right"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <img class="pokeball-icon" src="{{ url_for('static', filename='image/pokeball.png') }}" alt="Pokéball">
+                <h1 class="card-title">Trainer Registration</h1>
+                <p class="card-subtitle">Register your Trainer ID to begin your Pokémon journey</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info-box">
+                    <div class="info-icon">i</div>
+                    <p>
+                        Choose a unique Trainer name to get started. Your username acts as your Trainer ID —
+                        anyone with your username can access your save file.
+                        <strong>Usernames cannot contain the letter "B".</strong>
+                        If you lose access to your username, your game progress will be lost.
+                    </p>
+                </div>
+
+                <form id="registerForm" class="register-form" novalidate>
+                    <div class="form-group">
+                        <label for="usernameInput" class="form-label">Trainer Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">&#9654;</span>
+                            <input
+                                id="usernameInput"
+                                type="text"
+                                name="username"
+                                placeholder="Enter your Trainer name..."
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button id="submitButton" type="submit" class="btn-register">
+                        <span class="btn-pokeball"></span>
+                        Start Adventure!
+                    </button>
+                </form>
+
+                <div id="statusMessage" aria-live="polite"></div>
+
+                <!-- Shown after successful registration -->
+                <div id="trainerLinks" class="trainer-links" hidden>
+                    <div class="tl-header">
+                        <h3>Your Game Link</h3>
+                        <p>Paste this into Discord to view your current game screen.</p>
+                    </div>
+                    <div id="trainerLinksGrid" class="tl-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="how-to-play">
+            <h2>How to Play</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">Register your Trainer name on this page</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">Paste your link into Discord to send a command</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">Play Pokémon together with friends!</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <h2>Controls</h2>
+            <div class="controls-card">
+                <div class="controller-wrap">
+                    <div class="ctrl-group">
+                        <div class="ctrl-group-label">D-Pad</div>
+                        <div class="dpad-grid">
+                            <div></div>
+                            <div class="ctrl-key"><kbd>bw</kbd><span>Up</span></div>
+                            <div></div>
+                            <div class="ctrl-key"><kbd>ba</kbd><span>Left</span></div>
+                            <div class="dpad-center"></div>
+                            <div class="ctrl-key"><kbd>bd</kbd><span>Right</span></div>
+                            <div></div>
+                            <div class="ctrl-key"><kbd>bs</kbd><span>Down</span></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <div class="ctrl-group">
+                        <div class="ctrl-group-label">Buttons</div>
+                        <div class="action-grid">
+                            <div class="ctrl-key btn-a"><kbd>bj</kbd><span>A</span></div>
+                            <div class="ctrl-key btn-b"><kbd>bk</kbd><span>B</span></div>
+                            <div class="ctrl-key btn-system"><kbd>be</kbd><span>Start</span></div>
+                            <div class="ctrl-key btn-system"><kbd>bv</kbd><span>Select</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ctrl-note">Game state saves automatically after each action.</div>
+                <div class="ctrl-note">Use s/b/`action` to intereact. eg: s/b/bw will be moving up</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Pokémon and all related names are trademarks of Nintendo, Game Freak, and The Pokémon Company.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

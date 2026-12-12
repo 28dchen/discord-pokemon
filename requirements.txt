@@ -1,0 +1,11 @@
+Flask
+flask==3.0.0
+gunicorn
+flask-sqlalchemy
+pymysql
+google-cloud-datastore==2.18.0
+playwright
+Pillow
+PyBoy==2.7.0
+boto3
+python-dotenv

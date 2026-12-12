@@ -1,0 +1,21 @@
+# Local environment files
+.env
+.env.*
+
+# Editor settings and Python caches
+.claude/
+.idea/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Supply a local Pokémon Gold ROM at pokemon.gbc
+*.gbc
+
+# Emulator saves generated at runtime
+*.gbc.ram
+*.gbc.rtc
+*.state
+!/pokemon.gbc.state
